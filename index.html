@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Dussehra 🎆</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#ff2b2b;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+  }
+  h1 {
+    font-size: clamp(48px, 12vw, 140px);
+    margin:0 0 30px;
+    text-transform:uppercase;
+    text-align:center;
+    text-shadow:0 0 20px #ff2b2b;
+  }
+  .name-input {
+    font-size:28px;
+    padding:15px 20px;
+    border-radius:12px;
+    border:none;
+    width:80%;
+    max-width:500px;
+    text-align:center;
+    background:rgba(255,255,255,0.1);
+    color:#fff;
+    margin-bottom:30px;
+  }
+  .arrow {
+    font-size:40px;
+    color:#ff2b2b;
+    animation: blink 1s infinite;
+    margin-bottom:10px;
+  }
+  @keyframes blink {
+    0%,50%,100% {opacity:1;}
+    25%,75% {opacity:0;}
+  }
+  .gift-btn, .share-btn {
+    font-size:20px;
+    padding:14px 28px;
+    border-radius:12px;
+    border:none;
+    background:#ff2b2b;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(255,43,43,0.7);
+    margin:10px 0;
+  }
+  canvas {
+    position:absolute;
+    inset:0;
+    z-index:-1;
+  }
+</style>
+</head>
+<body>
+  <h1>HAPPY DUSSEHRA</h1>
+  <input id="name" class="name-input" placeholder="Type your name here" />
+
+  <div id="arrow" class="arrow">⬇</div>
+  <button id="giftBtn" class="gift-btn">🎁 Special Gift</button>
+  <button id="shareBtn" class="share-btn">📤 Share on WhatsApp</button>
+
+  <canvas id="fireworks"></canvas>
+
+<script>
+/* Fireworks animation */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let W=canvas.width=innerWidth,H=canvas.height=innerHeight;
+window.onresize=()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight};
+
+class Particle {
+  constructor(x,y,vx,vy,size,life,h){
+    this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.size=size;
+    this.life=life;this.age=0;this.h=h;
+  }
+  step(){this.age++;this.x+=this.vx;this.y+=this.vy;this.vy+=0.02;this.size*=0.98;}
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,2*Math.PI);
+    ctx.fillStyle=`hsla(${this.h},100%,60%,${1-this.age/this.life})`;
+    ctx.fill();
+  }
+}
+let particles=[];
+function burst(x,y){
+  const hue=Math.random()*360;
+  for(let i=0;i<50;i++){
+    const ang=Math.random()*2*Math.PI;
+    const sp=Math.random()*5+2;
+    particles.push(new Particle(x,y,Math.cos(ang)*sp,Math.sin(ang)*sp,2+Math.random()*3,60,hue));
+  }
+}
+function loop(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,W,H);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.step();p.draw();
+    if(p.age>p.life)particles.splice(i,1);
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+setInterval(()=>{burst(Math.random()*W,Math.random()*H*0.6)},1500);
+
+/* Special Gift click */
+document.getElementById("giftBtn").addEventListener("click",()=>{
+  document.getElementById("arrow").style.display="none"; // hide arrow
+  // Open your ad link
+  window.open("https://pl27713034.revenuecpmgate.com/f2/9c/3a/f29c3aef5b25305c513701e382280a00","_blank");
+});
+
+/* Share button click - WhatsApp */
+document.getElementById("shareBtn").addEventListener("click",()=>{
+  const name=document.getElementById("name").value || "Friend";
+  const msg = encodeURIComponent(`🎉 Happy Dussehra ${name}! 🎆\nCelebrate here: ${window.location.href}`);
+  window.open(`https://wa.me/?text=${msg}`,"_blank");
+});
+</script>
+</body>
+</html>
